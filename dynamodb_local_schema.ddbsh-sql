@@ -1,0 +1,2 @@
+CREATE TABLE test_model (id STRING,count NUMBER) PRIMARY KEY (id HASH) GSI(count_index ON (count HASH) PROJECTING ALL);
+CREATE TABLE composite_test_model (id STRING,id2 STRING,count NUMBER) PRIMARY KEY (id HASH,id2 RANGE) GSI(count_index ON (count HASH) PROJECTING ALL,id_count_index ON (id HASH,count RANGE) PROJECTING ALL);

@@ -9,3 +9,5 @@ composer.lock
 .phpunit.result.cache
 
 /node_modules
+.phpunit.cache
+dynamodblocal_test.db
