@@ -12,13 +12,6 @@ use Orchestra\Testbench\TestCase;
  */
 abstract class DynamoDbTestCase extends TestCase
 {
-    public function setUp(): void
-    {
-        parent::setUp();
-
-        $this->setUpDatabase();
-    }
-
     protected function getPackageProviders($app)
     {
         return [DynamoDbServiceProvider::class];
@@ -32,18 +25,6 @@ abstract class DynamoDbTestCase extends TestCase
      */
     protected function getEnvironmentSetUp($app)
     {
-        $app['config']->set('dynamodb.connections.test', [
-            'credentials' => [
-                'key' => 'dynamodblocal',
-                'secret' => 'secret',
-            ],
-            'region' => 'test',
-            'endpoint' => 'http://localhost:3000',
-        ]);
-    }
-
-    protected function setUpDatabase()
-    {
-        copy(dirname(__FILE__) . '/../dynamodb_local_init.db', dirname(__FILE__) . '/../dynamodblocal_test.db');
+        $app['config']->set('dynamodb.connections.test', DynamoDbTestTables::clientConfig());
     }
 }

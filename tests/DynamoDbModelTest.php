@@ -27,6 +27,7 @@ abstract class DynamoDbModelTest extends DynamoDbTestCase
 
         $this->testModel = $this->getTestModel();
         $this->marshaler = new Marshaler();
+        DynamoDbTestTables::recreate($this->getClient());
     }
 
     abstract protected function getTestModel();

@@ -1,6 +1,6 @@
 vendor
 composer.lock
-dynamodb_local_test.db
+/dynamodb-local-metadata.json
 /nbproject
 *.log
 .php_cs.cache
@@ -9,3 +9,5 @@ dynamodb_local_test.db
 .phpunit.result.cache
 
 /node_modules
+.phpunit.cache
+dynamodblocal_test.db
