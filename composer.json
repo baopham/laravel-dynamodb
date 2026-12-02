@@ -29,8 +29,7 @@
         "phpunit/phpunit": "^7.5 || ^8.0 || ^9.0 || ^10.0 || ^11.0 || ^12.5.12"
     },
     "scripts": {
-        "test": "phpunit",
-        "dynamodb_local": "java -Djava.library.path=./DynamoDBLocal_lib -jar dynamodb_local/DynamoDBLocal.jar --port 3000"
+        "test": "bash scripts/test.sh"
     },
     "autoload-dev": {
         "psr-4": {

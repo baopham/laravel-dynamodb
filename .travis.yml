@@ -1,6 +1,7 @@
-sudo: false
-
 language: php
+
+services:
+  - docker
 
 stages:
   - linter
@@ -12,12 +13,10 @@ php:
   - '7.4'
 
 before_script:
-  - java -Djava.library.path=./DynamoDBLocal_lib -jar dynamodb_local/DynamoDBLocal.jar --port 3000 &
-  - sleep 2
   - composer self-update
   - COMPOSER_MEMORY_LIMIT=-1 travis_retry composer install --prefer-dist --no-interaction
 
-script: ./vendor/bin/phpunit
+script: composer test
 
 jobs:
   include:
