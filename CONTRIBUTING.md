@@ -14,13 +14,14 @@ composer test
 ```
 
 The test command pulls `amazon/dynamodb-local:latest` and starts it in memory on a
-temporary loopback port. The model tests recreate their tables before each test,
-and the command removes the container when PHPUnit exits.
+temporary loopback port with telemetry disabled. The model tests recreate their
+tables before each test, and the command removes the container when PHPUnit exits.
 
 To use a dedicated DynamoDB Local instance you started yourself, set
 `DYNAMODB_TEST_ENDPOINT`. The tests delete and recreate the `test_model` and
 `composite_test_model` tables on that instance. Give each concurrent run its own
-instance.
+instance. Pass `-disableTelemetry` when starting it to avoid generating
+`dynamodb-local-metadata.json`.
 
 ```bash
 DYNAMODB_TEST_ENDPOINT=http://127.0.0.1:8000 composer test

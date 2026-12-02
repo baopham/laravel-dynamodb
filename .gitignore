@@ -1,5 +1,6 @@
 vendor
 composer.lock
+/dynamodb-local-metadata.json
 /nbproject
 *.log
 .php_cs.cache
